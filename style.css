@@ -1,0 +1,461 @@
+/* Custom Premium Styling - Women Safety Assistant */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #121212;
+  --bg-card: rgba(30, 30, 30, 0.65);
+  --accent-red: #FF4D4D;
+  --accent-purple: #8B5CF6;
+  --text-white: #FFFFFF;
+  --text-gray: #A3A3A3;
+  --font-outfit: 'Outfit', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-outfit);
+  background-color: var(--bg-primary);
+  color: var(--text-white);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3E3E3E;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(30, 30, 30, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-panel-hover:hover {
+  transform: translateY(-4px);
+  background: rgba(30, 30, 30, 0.65);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 40px 0 rgba(139, 92, 246, 0.15); /* Soft purple glow on hover */
+}
+
+.glass-panel-danger-hover:hover {
+  transform: translateY(-4px);
+  background: rgba(30, 30, 30, 0.65);
+  border-color: rgba(255, 77, 77, 0.3);
+  box-shadow: 0 12px 40px 0 rgba(255, 77, 77, 0.2); /* Soft red glow on hover */
+}
+
+/* Glass Navbar */
+.glass-navbar {
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Background Gradients & Glow Blobs */
+.glow-blob-red {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(255, 77, 77, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-blob-purple {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+  border-radius: 50%;
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Pulse Animation for SOS Button */
+@keyframes sosPulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 20px rgba(255, 77, 77, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 77, 77, 0);
+  }
+}
+
+.sos-pulse-btn {
+  animation: sosPulse 2s infinite;
+  box-shadow: 0 0 35px rgba(255, 77, 77, 0.5);
+  transition: all 0.3s ease;
+}
+.sos-pulse-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 50px rgba(255, 77, 77, 0.8);
+}
+
+/* Flashing Emergency Overlay */
+@keyframes emergencyFlashing {
+  0%, 100% {
+    background-color: rgba(255, 77, 77, 0.4);
+  }
+  50% {
+    background-color: rgba(0, 0, 0, 0.85);
+  }
+}
+.emergency-strobe {
+  animation: emergencyFlashing 0.8s infinite;
+}
+
+/* Floating Elements Animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.floating-element {
+  animation: float 6s ease-in-out infinite;
+}
+
+.floating-element-delayed {
+  animation: float 7s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Dynamic Ring Wave / Audio Wave for Fake Call */
+@keyframes wavePulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.wave-ring {
+  position: absolute;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  animation: wavePulse 2s infinite ease-out;
+}
+.wave-ring-1 {
+  animation-delay: 0s;
+}
+.wave-ring-2 {
+  animation-delay: 0.6s;
+}
+.wave-ring-3 {
+  animation-delay: 1.2s;
+}
+
+/* AI Chat Message Styles */
+.message-bubble {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 0.925rem;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.message-user {
+  background: var(--accent-purple);
+  color: white;
+  border-bottom-right-radius: 4px;
+  margin-left: auto;
+}
+.message-bot {
+  background: rgba(42, 42, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: #ECECEC;
+  border-bottom-left-radius: 4px;
+}
+
+/* Skeleton Loading Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #1A1A1A 25%, #2A2A2A 50%, #1A1A1A 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Check-In Progress Ring */
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.35s;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Custom Alert Banner Toast */
+.safety-alert-toast {
+  transform: translateY(150%);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.safety-alert-toast.active {
+  transform: translateY(0);
+}
+
+/* Map Location Pulse Dot */
+.map-pulse-dot {
+  width: 12px;
+  height: 12px;
+  background-color: #3B82F6;
+  border-radius: 50%;
+  position: relative;
+}
+.map-pulse-dot::after {
+  content: '';
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(59, 130, 246, 0.5);
+  border-radius: 50%;
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  animation: wavePulse 1.5s infinite ease-out;
+}
+
+/* Map Path Drawing animation */
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.map-path-draw {
+  stroke-dasharray: 8;
+  animation: dash 30s linear infinite;
+}
+
+/* Gradient text */
+.text-gradient-red-purple {
+  background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-purple-blue {
+  background: linear-gradient(135deg, var(--accent-purple) 0%, #3B82F6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-red-orange {
+  background: linear-gradient(135deg, var(--accent-red) 0%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.bg-gradient-emergency {
+  background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-purple) 100%);
+}
+
+/* --- CLASSY CUSTOM CURSOR --- */
+body.hide-native-cursor {
+  cursor: none !important; /* Hide native cursor dynamically */
+}
+
+body.hide-native-cursor a,
+body.hide-native-cursor button,
+body.hide-native-cursor select,
+body.hide-native-cursor input,
+body.hide-native-cursor textarea,
+body.hide-native-cursor [role="button"],
+body.hide-native-cursor .cursor-pointer,
+body.hide-native-cursor .interactive-card,
+body.hide-native-cursor .sos-pulse-btn,
+body.hide-native-cursor .clickable-badge {
+  cursor: none !important; /* Hide native cursor on interactive elements */
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-red);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+}
+
+.custom-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  background-color: rgba(139, 92, 246, 0.02);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              height 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.3s ease, 
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Interactive Hover state styles */
+.custom-cursor.hovered {
+  width: 8px;
+  height: 8px;
+  background-color: var(--text-white);
+}
+
+.custom-cursor-follower.hovered {
+  width: 42px;
+  height: 42px;
+  border-color: rgba(255, 77, 77, 0.7);
+  background-color: rgba(255, 77, 77, 0.08);
+  box-shadow: 0 0 15px rgba(255, 77, 77, 0.15);
+}
+
+
+/* --- SCROLL PROGRESS BAR --- */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-red) 0%, var(--accent-purple) 50%, #3B82F6 100%);
+  z-index: 10000;
+  transition: width 0.1s ease-out;
+}
+
+/* --- UNIFIED SCROLL REVEAL STYLES --- */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-left.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-right.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* --- CURSOR PARTICLE TRAIL --- */
+.cursor-particle {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: 9997;
+  transform: translate3d(0, 0, 0) translate(-50%, -50%);
+  opacity: 1;
+  will-change: transform, opacity;
+}
+
+/* --- DYNAMIC SCREEN TOUCH RIPPLE --- */
+.touch-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent-purple);
+  background-color: rgba(139, 92, 246, 0.05);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10001;
+  transform: translate3d(0, 0, 0) translate(-50%, -50%);
+  animation: rippleExpand 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: translate3d(0, 0, 0) translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) translate(-50%, -50%) scale(7);
+    opacity: 0;
+    border-color: var(--accent-red);
+  }
+}
+
+/* --- SEARCH TARGET HIGHLIGHT GLOW --- */
+@keyframes searchHighlight {
+  0% {
+    box-shadow: 0 0 0 0px rgba(139, 92, 246, 0);
+    border-color: rgba(139, 92, 246, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 35px 12px rgba(139, 92, 246, 0.45);
+    border-color: var(--accent-purple) !important;
+  }
+  100% {
+    box-shadow: 0 0 0 0px rgba(139, 92, 246, 0);
+  }
+}
+.highlight-search-target {
+  animation: searchHighlight 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+  z-index: 10;
+}
+
+
+
+
